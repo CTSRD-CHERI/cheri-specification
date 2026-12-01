@@ -3512,3 +3512,25 @@ Super-page block granularity (rather than page) should allow the PMA to be store
 The bus error is only on reads, and can be attached to a read response, and so should allow implementation with no additional latency on the main data path.
 
 As a note, these PMAT bits are logically a software-controlled third layer of tag compression table, however, because these are software-controlled such that tag storage is enabled explicitly for each super-page block, they should be treated primarily as dynamic PMA bits.
+
+\section{ECC Semantics for Capability Tags}
+
+High-reliability systems routinely protect DRAM or caches with Error-Checking Codes (ECC).
+Traditional Hamming-based ECC can correct one bit flip and can detect two bit flips.
+When an error is detected, there are a number of cases for how an error can be reported in the system.
+If ECC is protecting caches, and a line (or word) has detected an error,
+then a read of that memory can return a fault that can be reported as an exception.
+If an error is detected in a line that is being flushed out to DRAM, server systems
+may use ECC DRAM and can record the error by poisoning the words in DRAM so that
+a later read can report an error.
+However, consumer systems with ECC in caches can simply write the corrupted data back to DRAM,
+losing ECC guarantees in that case.
+
+When protecting capability tags in caches, we have the opportunity to do something more sensible.
+Capability tags have hardware-defined semantics unlike general-purpose data.
+An ECC fault in either data or tags being flushed out to DRAM which would lose
+the fault can fail-safe by clearing the tag.
+This prevents detected but unreported ECC failures from forging capabilities.
+
+This logic can be implemented both in tag caches with ECC protection and also for
+ECC protection in data caches that include tags.
