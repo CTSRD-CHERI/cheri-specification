@@ -1,5 +1,6 @@
-function ext_exc_type_of_num arg# = match arg# {
-  0 => EXC_LOAD_CAP_PAGE_FAULT,
-  1 => EXC_SAMO_CAP_PAGE_FAULT,
-  _ => EXC_CHERI
-}
+function #\hyperref[sailRISCVzextzyexczytypezyofzynum]{ext\_exc\_type\_of\_num}#(e) =
+  match (e) {
+    26 => EXC_LOAD_CAP_PAGE_FAULT,
+    27 => EXC_SAMO_CAP_PAGE_FAULT,
+    _ =>  EXC_CHERI
+  }

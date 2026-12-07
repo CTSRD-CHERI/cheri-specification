@@ -2,8 +2,8 @@ let cs1_val = #\hyperref[sailRISCVzC]{C}#(cs1);
 let cs2_val = #\hyperref[sailRISCVzC]{C}#(cs2);
 
 let reserved = #\hyperref[sailRISCVzhasReservedOType]{hasReservedOType}#(cs2_val);
-let otype : xlenbits = if reserved then #\hyperref[sailRISCVzEXTS]{EXTS}#(cs2_val.otype)
-                                   else #\hyperref[sailRISCVzEXTZ]{EXTZ}#(cs2_val.otype);
+let otype : xlenbits = if reserved then #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(cs2_val.otype)
+                                   else #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(cs2_val.otype);
 
 let inCap = #\hyperref[sailRISCVzclearTagIfSealed]{clearTagIfSealed}#(cs1_val);
 let (representable, newCap) = #\hyperref[sailRISCVzsetCapAddr]{setCapAddr}#(inCap, otype);

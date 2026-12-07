@@ -13,14 +13,14 @@ function #\hyperref[sailRISCVzinitialzyanalysis]{initial\_analysis}# (instr:ast)
      },
      #\hyperref[sailRISCVzRISCVzyJAL]{RISCV\_JAL}#(imm, rd) => {
 	    if (rd == 0b00000) then () else oR = #\hyperref[sailRISCVzRFull]{RFull}#(#\hyperref[sailRISCVzGPRstr]{GPRstr}#(rd)) :: oR;
-            let offset : #\hyperref[sailRISCVzbits]{bits}#(64) = #\hyperref[sailRISCVzEXTS]{EXTS}#(imm) in
+            let offset : #\hyperref[sailRISCVzbits]{bits}#(64) = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(imm) in
             Nias = [| #\hyperref[sailRISCVzNIAFPzyconcretezyaddress]{NIAFP\_concrete\_address}# (PC + offset) |];
             ik = #\hyperref[sailRISCVzIKzybranch]{IK\_branch}#();
      },
      #\hyperref[sailRISCVzRISCVzyJALR]{RISCV\_JALR}#(imm, rs, rd) => {
             if (rs == 0b00000) then () else iR = #\hyperref[sailRISCVzRFull]{RFull}#(#\hyperref[sailRISCVzGPRstr]{GPRstr}#(rs)) :: iR;
             if (rd == 0b00000) then () else oR = #\hyperref[sailRISCVzRFull]{RFull}#(#\hyperref[sailRISCVzGPRstr]{GPRstr}#(rd)) :: oR;
-            let offset : #\hyperref[sailRISCVzbits]{bits}#(64) = #\hyperref[sailRISCVzEXTS]{EXTS}#(imm) in
+            let offset : #\hyperref[sailRISCVzbits]{bits}#(64) = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(imm) in
             Nias = [| #\hyperref[sailRISCVzNIAFPzyindirectzyaddress]{NIAFP\_indirect\_address}#() |];
             ik = #\hyperref[sailRISCVzIKzybranch]{IK\_branch}#();
      },
@@ -28,7 +28,7 @@ function #\hyperref[sailRISCVzinitialzyanalysis]{initial\_analysis}# (instr:ast)
             if (rs2 == 0b00000) then () else iR = #\hyperref[sailRISCVzRFull]{RFull}#(#\hyperref[sailRISCVzGPRstr]{GPRstr}#(rs2)) :: iR;
             if (rs1 == 0b00000) then () else iR = #\hyperref[sailRISCVzRFull]{RFull}#(#\hyperref[sailRISCVzGPRstr]{GPRstr}#(rs1)) :: iR;
             ik = #\hyperref[sailRISCVzIKzybranch]{IK\_branch}#();
-            let offset : #\hyperref[sailRISCVzbits]{bits}#(64) = #\hyperref[sailRISCVzEXTS]{EXTS}#(imm) in
+            let offset : #\hyperref[sailRISCVzbits]{bits}#(64) = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(imm) in
             Nias = [| #\hyperref[sailRISCVzNIAFPzyconcretezyaddress]{NIAFP\_concrete\_address}#(PC + offset), #\hyperref[sailRISCVzNIAFPzysuccessor]{NIAFP\_successor}#() |];
       },
       #\hyperref[sailRISCVzITYPE]{ITYPE}#(imm, rs, rd, op) => {
@@ -88,7 +88,7 @@ function #\hyperref[sailRISCVzinitialzyanalysis]{initial\_analysis}# (instr:ast)
              if (rs == 0b00000) then () else iR = #\hyperref[sailRISCVzRFull]{RFull}#(#\hyperref[sailRISCVzGPRstr]{GPRstr}#(rs)) :: iR;
              if (rd == 0b00000) then () else oR = #\hyperref[sailRISCVzRFull]{RFull}#(#\hyperref[sailRISCVzGPRstr]{GPRstr}#(rd)) :: oR;
       },
-      #\hyperref[sailRISCVzSHIFTW]{SHIFTW}#(imm, rs, rd, op) => {
+      #\hyperref[sailRISCVzSHIFTIWOP]{SHIFTIWOP}#(imm, rs, rd, op) => {
              if (rs == 0b00000) then () else iR = #\hyperref[sailRISCVzRFull]{RFull}#(#\hyperref[sailRISCVzGPRstr]{GPRstr}#(rs)) :: iR;
              if (rd == 0b00000) then () else oR = #\hyperref[sailRISCVzRFull]{RFull}#(#\hyperref[sailRISCVzGPRstr]{GPRstr}#(rd)) :: oR;
       },

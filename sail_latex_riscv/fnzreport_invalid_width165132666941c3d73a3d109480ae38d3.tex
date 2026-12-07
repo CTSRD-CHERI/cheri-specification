@@ -7,9 +7,9 @@ function #\hyperref[sailRISCVzreportzyinvalidzywidth]{report\_invalid\_width}#(f
    * and remove the rest of the function.
    */
   // #\hyperref[sailRISCVzinternalzyerror]{internal\_error}#(f, l, "Invalid width, " ^ #\hyperref[sailRISCVzsizzezymnemonic]{size\_mnemonic}#(w) ^ ", for " ^ k ^
-  //   " with xlen=" ^ #\hyperref[sailRISCVzstringzyofzyint]{string\_of\_int}#(sizeof(xlen)));
-  assert (false, f ^ ":" ^ #\hyperref[sailRISCVzstringzyofzyint]{string\_of\_int}#(l) ^ ": " ^ "Invalid width, "
+  //   " with xlen=" ^ #\hyperref[sailRISCVzdeczystr]{dec\_str}#(sizeof(xlen)));
+  assert (false, f ^ ":" ^ #\hyperref[sailRISCVzdeczystr]{dec\_str}#(l) ^ ": " ^ "Invalid width, "
     ^ #\hyperref[sailRISCVzsizzezymnemonic]{size\_mnemonic}#(w) ^ ", for " ^ k ^ " with xlen="
-    ^ #\hyperref[sailRISCVzstringzyofzyint]{string\_of\_int}#(sizeof(xlen)));
+    ^ #\hyperref[sailRISCVzdeczystr]{dec\_str}#(sizeof(xlen)));
   throw #\hyperref[sailRISCVzErrorzyinternalzyerror]{Error\_internal\_error}#()
 }

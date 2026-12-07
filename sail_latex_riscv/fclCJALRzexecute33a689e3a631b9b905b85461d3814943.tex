@@ -1,5 +1,5 @@
 let cs1_val = #\hyperref[sailRISCVzC]{C}#(cs1);
-let off : xlenbits = #\hyperref[sailRISCVzEXTS]{EXTS}#(imm);
+let off : xlenbits = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(imm);
 let newPC = [cs1_val.address + off with 0 = bitzero]; /* clear bit zero as for RISCV JALR */
 let newPCCBase = #\hyperref[sailRISCVzgetCapBaseBits]{getCapBaseBits}#(cs1_val);
 if #\hyperref[sailRISCVznot]{not}#(cs1_val.tag) then {

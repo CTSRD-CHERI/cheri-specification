@@ -4,7 +4,7 @@ function #\hyperref[sailRISCVzwFzyorzyXzyD]{wF\_or\_X\_D}#(i, data) = {
   if   #\hyperref[sailRISCVzsyszyenablezyfdext]{sys\_enable\_fdext}#()
   then #\hyperref[sailRISCVzFzyD]{F\_D}#(i) = data
   else if sizeof(xlen) >= 64
-  then #\hyperref[sailRISCVzX]{X}#(i) = #\hyperref[sailRISCVzEXTS]{EXTS}#(data)
+  then #\hyperref[sailRISCVzX]{X}#(i) = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(data)
   else {
     assert (i[0] == bitzero);
     if i != #\hyperref[sailRISCVzzzeros]{zeros}#() then {

@@ -1,4 +1,5 @@
-function ext_ptw_fail_of_num arg# = match arg# {
+$[complete]
+function ext_ptw_fail_of_num arg# = $[complete] match arg# {
   0 => EPTWF_NO_PERM,
   _ => EPTWF_CAP_ERR
 }

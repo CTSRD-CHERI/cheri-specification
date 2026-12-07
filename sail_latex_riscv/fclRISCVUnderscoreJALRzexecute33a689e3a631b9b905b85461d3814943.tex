@@ -4,7 +4,7 @@
  * some manner, but for now, we just keep a reordered definition to improve simulator
  * performance.
  */
-let t : xlenbits = #\hyperref[sailRISCVzX]{X}#(rs1) + #\hyperref[sailRISCVzEXTS]{EXTS}#(imm);
+let t : xlenbits = #\hyperref[sailRISCVzX]{X}#(rs1) + #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(imm);
 /* Extensions get the first checks on the prospective target address. */
 match #\hyperref[sailRISCVzextzycontrolzycheckzyaddr]{ext\_control\_check\_addr}#(t) {
   #\hyperref[sailRISCVzExtzyControlAddrzyError]{Ext\_ControlAddr\_Error}#(e) => {

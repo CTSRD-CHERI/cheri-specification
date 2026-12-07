@@ -5,8 +5,8 @@ match (#\hyperref[sailRISCVzselectzyinstrzyorzyfcsrzyrm]{select\_instr\_or\_fcsr
     let rm_3b = #\hyperref[sailRISCVzencdeczyroundingzymode]{encdec\_rounding\_mode}#(rm');
     let (fflags, rd_val_W) = #\hyperref[sailRISCVzriscvzyf32ToI32]{riscv\_f32ToI32}# (rm_3b, rs1_val_S);
 
-    #\hyperref[sailRISCVzwritezyfflags]{write\_fflags}#(fflags);
-    #\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzEXTS]{EXTS}# (rd_val_W);
+    #\hyperref[sailRISCVzaccruezyfflags]{accrue\_fflags}#(fflags);
+    #\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}# (rd_val_W);
     RETIRE_SUCCESS
   }
 }

@@ -1,2 +1,2 @@
-match_TLB_Entry : forall 'asidlen 'valen 'palen 'ptelen.
+match_TLB_Entry : forall ('asidlen : Int) ('valen : Int) ('palen : Int) ('ptelen : Int).
   (TLB_Entry('asidlen, 'valen, 'palen, 'ptelen), bits('asidlen), bits('valen)) -> bool

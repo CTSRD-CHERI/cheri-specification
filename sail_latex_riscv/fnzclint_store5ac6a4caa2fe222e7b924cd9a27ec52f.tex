@@ -3,7 +3,7 @@ function #\hyperref[sailRISCVzclintzystore]{clint\_store}#(addr, width, data) = 
   if addr == MSIP_BASE & ('n == 8 | 'n == 4) then {
     if   #\hyperref[sailRISCVzgetzyconfigzyprintzyplatform]{get\_config\_print\_platform}#()
     then #\hyperref[sailRISCVzprintzyplatform]{print\_platform}#("clint[" ^ #\hyperref[sailRISCVzBitStr]{BitStr}#(addr) ^ "] <- " ^ #\hyperref[sailRISCVzBitStr]{BitStr}#(data) ^ " (mip.MSI <- " ^ #\hyperref[sailRISCVzBitStr]{BitStr}#(data[0]) ^ ")");
-    mip->#\hyperref[sailRISCVzMSI]{MSI}#() = [data[0]];
+    mip[MSI] = [data[0]];
     #\hyperref[sailRISCVzclintzydispatch]{clint\_dispatch}#();
     #\hyperref[sailRISCVzMemValue]{MemValue}#(true)
   } else if addr == MTIMECMP_BASE & 'n == 8 then {

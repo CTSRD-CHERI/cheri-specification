@@ -1,3 +1,20 @@
-function #\hyperref[sailRISCVzpmpWriteCfg]{pmpWriteCfg}#(cfg: Pmpcfg_ent, v: #\hyperref[sailRISCVzbits]{bits}#(8)) -> Pmpcfg_ent =
+function #\hyperref[sailRISCVzpmpWriteCfg]{pmpWriteCfg}#(n: range(0, 63), cfg: Pmpcfg_ent, v: #\hyperref[sailRISCVzbits]{bits}#(8)) -> Pmpcfg_ent =
   if #\hyperref[sailRISCVzpmpLocked]{pmpLocked}#(cfg) then cfg
-  else #\hyperref[sailRISCVzMkzyPmpcfgzyent]{Mk\_Pmpcfg\_ent}#(v & 0x9f)  // Bits 5 and 6 are zero.
+  else {
+    // Bits 5 and 6 are zero.
+    let cfg = #\hyperref[sailRISCVzMkzyPmpcfgzyent]{Mk\_Pmpcfg\_ent}#(v & 0x9f);
+
+    // "The R, W, and X fields form a collective WARL field for which the combinations with R=0 and W=1 are reserved."
+    // In this implementation if R=0 and W=1 then R, W and X are all set to 0.
+    // This is the least risky option from a security perspective.
+    let cfg = if cfg.#\hyperref[sailRISCVzW]{W}#() == 0b1 & cfg.#\hyperref[sailRISCVzR]{R}#() == 0b0 then [cfg with X = 0b0, W = 0b0, R = 0b0] else cfg;
+
+    // "When G >= 1, the NA4 mode is not selectable."
+    // In this implementation we set it to OFF if NA4 is selected.
+    // This is the least risky option from a security perspective.
+    let cfg = if #\hyperref[sailRISCVzsyszypmpzygrain]{sys\_pmp\_grain}#() >= 1 & #\hyperref[sailRISCVzpmpAddrMatchTypezyofzybits]{pmpAddrMatchType\_of\_bits}#(cfg.#\hyperref[sailRISCVzA]{A}#()) == NA4
+              then [cfg with A = #\hyperref[sailRISCVzpmpAddrMatchTypezytozybits]{pmpAddrMatchType\_to\_bits}#(OFF)]
+              else cfg;
+
+    cfg
+  }

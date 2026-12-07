@@ -1,6 +1,6 @@
 let sret_illegal : bool = match cur_privilege {
   User       => true,
-  Supervisor => #\hyperref[sailRISCVznot]{not}#(#\hyperref[sailRISCVzhaveSupMode]{haveSupMode}# ()) | mstatus.#\hyperref[sailRISCVzTSR]{TSR}#() == 0b1,
+  Supervisor => #\hyperref[sailRISCVznot]{not}#(#\hyperref[sailRISCVzhaveSupMode]{haveSupMode}# ()) | mstatus[TSR] == 0b1,
   Machine    => #\hyperref[sailRISCVznot]{not}#(#\hyperref[sailRISCVzhaveSupMode]{haveSupMode}# ())
 };
 if   sret_illegal

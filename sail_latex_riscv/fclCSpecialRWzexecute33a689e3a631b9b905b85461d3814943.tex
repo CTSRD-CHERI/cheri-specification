@@ -21,7 +21,7 @@ if (#\hyperref[sailRISCVznot]{not}#(specialExists) |
   #\hyperref[sailRISCVzhandlezyillegal]{handle\_illegal}#();
   RETIRE_FAIL
 } else if (needASR & #\hyperref[sailRISCVznot]{not}#(#\hyperref[sailRISCVzpcczyaccesszysystemzyregs]{pcc\_access\_system\_regs}#())) then {
-  #\hyperref[sailRISCVzhandlezycherizycapzyexception]{handle\_cheri\_cap\_exception}#(CapEx_AccessSystemRegsViolation, 0b1 @ scr);
+  #\hyperref[sailRISCVzhandlezycherizypcczyexception]{handle\_cheri\_pcc\_exception}#(CapEx_AccessSystemRegsViolation);
   RETIRE_FAIL
 } else {
   let cs1_val = #\hyperref[sailRISCVzC]{C}#(cs1);

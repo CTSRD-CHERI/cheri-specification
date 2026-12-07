@@ -1,5 +1,5 @@
 let capVal = #\hyperref[sailRISCVzC]{C}#(cs1);
 #\hyperref[sailRISCVzX]{X}#(rd) = if   #\hyperref[sailRISCVzhasReservedOType]{hasReservedOType}#(capVal)
-        then #\hyperref[sailRISCVzEXTS]{EXTS}#(capVal.otype)
-        else #\hyperref[sailRISCVzEXTZ]{EXTZ}#(capVal.otype);
+        then #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(capVal.otype)
+        else #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(capVal.otype);
 RETIRE_SUCCESS

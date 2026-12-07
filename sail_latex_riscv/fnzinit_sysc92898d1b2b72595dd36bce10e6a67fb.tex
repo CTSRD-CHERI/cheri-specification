@@ -1,56 +1,80 @@
 function #\hyperref[sailRISCVzinitzysys]{init\_sys}#() -> unit = {
   cur_privilege = Machine;
 
-  mhartid     = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
+  mhartid     = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
 
-  misa->#\hyperref[sailRISCVzMXL]{MXL}#() = #\hyperref[sailRISCVzarchzytozybits]{arch\_to\_bits}#(if sizeof(xlen) == 32 then RV32 else RV64);
-  misa->#\hyperref[sailRISCVzA]{A}#()   = 0b1;                            /* atomics */
-  misa->#\hyperref[sailRISCVzC]{C}#()   = #\hyperref[sailRISCVzboolzytozybits]{bool\_to\_bits}#(#\hyperref[sailRISCVzsyszyenablezyrvc]{sys\_enable\_rvc}#()); /* RVC */
-  misa->#\hyperref[sailRISCVzI]{I}#()   = 0b1;                            /* base integer ISA */
-  misa->#\hyperref[sailRISCVzM]{M}#()   = 0b1;                            /* integer multiply/divide */
-  misa->#\hyperref[sailRISCVzU]{U}#()   = 0b1;                            /* user-mode */
-  misa->#\hyperref[sailRISCVzS]{S}#()   = 0b1;                            /* supervisor-mode */
+  misa[MXL] = #\hyperref[sailRISCVzarchzytozybits]{arch\_to\_bits}#(if sizeof(xlen) == 32 then RV32 else RV64);
+  misa[A]   = 0b1;                             /* atomics */
+  misa[C]   = #\hyperref[sailRISCVzboolzytozybits]{bool\_to\_bits}#(#\hyperref[sailRISCVzsyszyenablezyrvc]{sys\_enable\_rvc}#());  /* RVC */
+  misa[I]   = 0b1;                             /* base integer ISA */
+  misa[M]   = 0b1;                             /* integer multiply/divide */
+  misa[U]   = 0b1;                             /* user-mode */
+  misa[S]   = 0b1;                             /* supervisor-mode */
+  misa[V]   = #\hyperref[sailRISCVzboolzytozybits]{bool\_to\_bits}#(#\hyperref[sailRISCVzsyszyenablezyvext]{sys\_enable\_vext}#()); /* vector extension */
 
   if   #\hyperref[sailRISCVzsyszyenablezyfdext]{sys\_enable\_fdext}#() & #\hyperref[sailRISCVzsyszyenablezyzzfinx]{sys\_enable\_zfinx}#()
   then #\hyperref[sailRISCVzinternalzyerror]{internal\_error}#(__FILE__, __LINE__, "F and Zfinx cannot both be enabled!");
 
   /* We currently support both F and D */
-  misa->#\hyperref[sailRISCVzF]{F}#()   = #\hyperref[sailRISCVzboolzytozybits]{bool\_to\_bits}#(#\hyperref[sailRISCVzsyszyenablezyfdext]{sys\_enable\_fdext}#());      /* single-precision */
-  misa->#\hyperref[sailRISCVzD]{D}#()   = if   sizeof(flen) >= 64
+  misa[F]   = #\hyperref[sailRISCVzboolzytozybits]{bool\_to\_bits}#(#\hyperref[sailRISCVzsyszyenablezyfdext]{sys\_enable\_fdext}#());      /* single-precision */
+  misa[D]   = if   sizeof(flen) >= 64
                 then #\hyperref[sailRISCVzboolzytozybits]{bool\_to\_bits}#(#\hyperref[sailRISCVzsyszyenablezyfdext]{sys\_enable\_fdext}#())  /* double-precision */
                 else 0b0;
 
-  mstatus = #\hyperref[sailRISCVzsetzymstatuszySXL]{set\_mstatus\_SXL}#(mstatus, misa.#\hyperref[sailRISCVzMXL]{MXL}#());
-  mstatus = #\hyperref[sailRISCVzsetzymstatuszyUXL]{set\_mstatus\_UXL}#(mstatus, misa.#\hyperref[sailRISCVzMXL]{MXL}#());
-  mstatus->#\hyperref[sailRISCVzSD]{SD}#()   = 0b0;
+  mstatus = #\hyperref[sailRISCVzsetzymstatuszySXL]{set\_mstatus\_SXL}#(mstatus, misa[MXL]);
+  mstatus = #\hyperref[sailRISCVzsetzymstatuszyUXL]{set\_mstatus\_UXL}#(mstatus, misa[MXL]);
+  mstatus[SD]   = 0b0;
 
   /* set to little-endian mode */
   if sizeof(xlen) == 64 then {
-    mstatus = #\hyperref[sailRISCVzMkzyMstatus]{Mk\_Mstatus}#([mstatus.#\hyperref[sailRISCVzbits]{bits}#() with 37 .. 36 = 0b00])
+    mstatus = #\hyperref[sailRISCVzMkzyMstatus]{Mk\_Mstatus}#([mstatus.bits with 37 .. 36 = 0b00])
   };
-  mstatush->#\hyperref[sailRISCVzbits]{bits}#() = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
+  mstatush.bits = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
 
-  mip->#\hyperref[sailRISCVzbits]{bits}#()     = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
-  mie->#\hyperref[sailRISCVzbits]{bits}#()     = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
-  mideleg->#\hyperref[sailRISCVzbits]{bits}#() = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
-  medeleg->#\hyperref[sailRISCVzbits]{bits}#() = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
-  mtvec->#\hyperref[sailRISCVzbits]{bits}#()   = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
-  mcause->#\hyperref[sailRISCVzbits]{bits}#()  = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
-  mepc            = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
-  mtval           = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
-  mscratch        = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
+  mip.bits     = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  mie.bits     = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  mideleg.bits = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  medeleg.bits = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  mtvec.bits   = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  mcause.bits  = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  mepc            = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  mtval           = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  mscratch        = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
 
-  mcycle          = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
-  mtime           = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
+  mcycle          = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  mtime           = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
 
-  mcounteren->#\hyperref[sailRISCVzbits]{bits}#() = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
+  mcounteren.bits = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
 
-  minstret           = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
+  minstret           = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
   minstret_increment = true;
 
+  menvcfg.bits = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  senvcfg.bits = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  /* initialize vector csrs */
+  elen               = 0b1; /* ELEN=64 as the common case */
+  vlen               = 0b0100; /* VLEN=512 as a default value */
+  vlenb              = #\hyperref[sailRISCVztozybits]{to\_bits}#(sizeof(xlen), 2 ^ (#\hyperref[sailRISCVzgetzyvlenzypow]{get\_vlen\_pow}#() - 3)); /* vlenb holds the constant value VLEN/8 */
+  /* VLEN value needs to be manually changed currently.
+   * See riscv_vlen.sail for details.
+   */
+  vstart             = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  vxsat              = 0b0;
+  vxrm               = 0b00;
+  vcsr[vxrm]       = vxrm;
+  vcsr[vxsat]      = vxsat;
+  vl                 = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  vtype[vill]      = 0b1;
+  vtype[reserved]  = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
+  vtype[vma]       = 0b0;
+  vtype[vta]       = 0b0;
+  vtype[vsew]      = 0b000;
+  vtype[vlmul]     = 0b000;
+
+  // PMP's L and A fields are set to 0 on reset.
   #\hyperref[sailRISCVzinitzypmp]{init\_pmp}#();
 
   // log compatibility with spike
   if   #\hyperref[sailRISCVzgetzyconfigzyprintzyreg]{get\_config\_print\_reg}#()
-  then #\hyperref[sailRISCVzprintzyreg]{print\_reg}#("CSR mstatus <- " ^ #\hyperref[sailRISCVzBitStr]{BitStr}#(mstatus.#\hyperref[sailRISCVzbits]{bits}#()) ^ " (input: " ^ #\hyperref[sailRISCVzBitStr]{BitStr}#(#\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0) : xlenbits) ^ ")")
+  then #\hyperref[sailRISCVzprintzyreg]{print\_reg}#("CSR mstatus <- " ^ #\hyperref[sailRISCVzBitStr]{BitStr}#(mstatus.bits) ^ " (input: " ^ #\hyperref[sailRISCVzBitStr]{BitStr}#(#\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0) : xlenbits) ^ ")")
 }

@@ -1,1 +1,1 @@
-validDoubleRegs : forall 'n, 'n > 0. (implicit('n), vector('n, dec, regidx)) -> bool
+validDoubleRegs : forall ('n : Int), 'n > 0. (implicit('n), vector('n, regidx)) -> bool

@@ -1,4 +1,4 @@
-let offset : xlenbits = #\hyperref[sailRISCVzEXTS]{EXTS}#(imm);
+let offset : xlenbits = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(imm);
 /* Get the address, #\hyperref[sailRISCVzX]{X}#(rs1) + offset.
    Some extensions perform additional checks on address validity. */
 match #\hyperref[sailRISCVzextzydatazygetzyaddr]{ext\_data\_get\_addr}#(rs1, offset, #\hyperref[sailRISCVzRead]{Read}#(Data), width) {

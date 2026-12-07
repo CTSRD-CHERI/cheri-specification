@@ -1,5 +1,5 @@
 let cs1_val = #\hyperref[sailRISCVzC]{C}#(cs1);
-let immBits : xlenbits = #\hyperref[sailRISCVzEXTS]{EXTS}#(imm);
+let immBits : xlenbits = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(imm);
 
 let inCap = #\hyperref[sailRISCVzclearTagIfSealed]{clearTagIfSealed}#(cs1_val);
 let (success, newCap) = #\hyperref[sailRISCVzincCapOffset]{incCapOffset}#(inCap, immBits);

@@ -1,5 +1,5 @@
 function #\hyperref[sailRISCVztickzyclock]{tick\_clock}#() = {
-  if   mcountinhibit.#\hyperref[sailRISCVzCY]{CY}#() == 0b0
+  if   mcountinhibit[CY] == 0b0
   then mcycle = mcycle + 1;
 
   mtime  = mtime  + 1;

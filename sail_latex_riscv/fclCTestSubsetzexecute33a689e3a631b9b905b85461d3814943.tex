@@ -17,5 +17,5 @@ let result = if cs1_val.tag != cs2_val.tag then
              else
                0b1;
 
-#\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(result);
+#\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(result);
 RETIRE_SUCCESS

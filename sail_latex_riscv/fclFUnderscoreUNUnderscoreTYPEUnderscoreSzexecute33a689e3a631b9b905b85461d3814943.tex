@@ -13,5 +13,5 @@ let rd_val_10b : #\hyperref[sailRISCVzbits]{bits}# (10) =
   else if #\hyperref[sailRISCVzfzyiszyQNaNzyS]{f\_is\_QNaN\_S}#        (rs1_val_S) then 0b_10_0000_0000
   else #\hyperref[sailRISCVzzzeros]{zeros}#();
 
-#\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzEXTZ]{EXTZ}# (rd_val_10b);
+#\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}# (rd_val_10b);
 RETIRE_SUCCESS

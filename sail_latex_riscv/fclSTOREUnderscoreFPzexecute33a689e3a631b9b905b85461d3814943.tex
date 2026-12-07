@@ -1,4 +1,4 @@
-let offset : xlenbits = #\hyperref[sailRISCVzEXTS]{EXTS}#(imm);
+let offset : xlenbits = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(imm);
 let (aq, rl, con) = (false, false, false);
 /* Get the address, #\hyperref[sailRISCVzX]{X}#(rs1) + offset.
    Some extensions perform additional checks on address validity. */
@@ -17,7 +17,7 @@ match #\hyperref[sailRISCVzextzydatazygetzyaddr]{ext\_data\_get\_addr}#(rs1, off
           DOUBLE => #\hyperref[sailRISCVzmemzywritezyea]{mem\_write\_ea}#(addr, 8, aq, rl, false)
         };
         match (eares) {
-          #\hyperref[sailRISCVzMemException]{MemException}#(e) => { #\hyperref[sailRISCVzhandlezymemzyexception]{handle\_mem\_exception}#(addr, e); RETIRE_FAIL },
+          #\hyperref[sailRISCVzMemException]{MemException}#(e) => { #\hyperref[sailRISCVzhandlezymemzyexception]{handle\_mem\_exception}#(vaddr, e); RETIRE_FAIL },
           #\hyperref[sailRISCVzMemValue]{MemValue}#(_) => {
             let rs2_val = #\hyperref[sailRISCVzF]{F}#(rs2);
             match (width) {

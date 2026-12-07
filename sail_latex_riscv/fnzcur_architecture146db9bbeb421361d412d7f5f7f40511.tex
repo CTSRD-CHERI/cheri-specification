@@ -1,7 +1,7 @@
 function #\hyperref[sailRISCVzcurzyArchitecture]{cur\_Architecture}#() -> Architecture = {
   let a : arch_xlen =
     match (cur_privilege) {
-      Machine    => misa.#\hyperref[sailRISCVzMXL]{MXL}#(),
+      Machine    => misa[MXL],
       Supervisor => #\hyperref[sailRISCVzgetzymstatuszySXL]{get\_mstatus\_SXL}#(mstatus),
       User       => #\hyperref[sailRISCVzgetzymstatuszyUXL]{get\_mstatus\_UXL}#(mstatus)
     };

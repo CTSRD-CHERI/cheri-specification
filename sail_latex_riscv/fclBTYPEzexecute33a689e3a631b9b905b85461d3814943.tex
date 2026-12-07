@@ -8,7 +8,7 @@ let taken : bool = match op {
   RISCV_BLTU => rs1_val <_u rs2_val,
   RISCV_BGEU => rs1_val >=_u rs2_val
 };
-let t : xlenbits = PC + #\hyperref[sailRISCVzEXTS]{EXTS}#(imm);
+let t : xlenbits = PC + #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(imm);
 if taken then {
   /* Extensions get the first checks on the prospective target address. */
   match #\hyperref[sailRISCVzextzycontrolzycheckzypc]{ext\_control\_check\_pc}#(t) {

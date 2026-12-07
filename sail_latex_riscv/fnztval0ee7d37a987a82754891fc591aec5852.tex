@@ -1,6 +1,6 @@
 function #\hyperref[sailRISCVztval]{tval}#(excinfo : #\hyperref[sailRISCVzoption]{option}#(xlenbits)) -> xlenbits = {
   match (excinfo) {
     #\hyperref[sailRISCVzSome]{Some}#(e) => e,
-    #\hyperref[sailRISCVzNone]{None}#()  => #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0)
+    #\hyperref[sailRISCVzNone]{None}#()  => #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0)
   }
 }

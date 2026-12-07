@@ -42,5 +42,5 @@ function #\hyperref[sailRISCVzwF]{wF}# (r, in_v) = {
   if   #\hyperref[sailRISCVzgetzyconfigzyprintzyreg]{get\_config\_print\_reg}#()
   then
       /* TODO: will only print bits; should we print in floating point format? */
-      #\hyperref[sailRISCVzprintzyreg]{print\_reg}#("f" ^ #\hyperref[sailRISCVzstringzyofzyint]{string\_of\_int}#(r) ^ " <- " ^ #\hyperref[sailRISCVzFRegStr]{FRegStr}#(v));
+      #\hyperref[sailRISCVzprintzyreg]{print\_reg}#("f" ^ #\hyperref[sailRISCVzdeczystr]{dec\_str}#(r) ^ " <- " ^ #\hyperref[sailRISCVzFRegStr]{FRegStr}#(v));
 }

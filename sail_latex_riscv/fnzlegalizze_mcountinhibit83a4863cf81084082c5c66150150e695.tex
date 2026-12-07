@@ -1,5 +1,3 @@
 function #\hyperref[sailRISCVzlegalizzezymcountinhibit]{legalize\_mcountinhibit}#(c : Counterin, v : xlenbits) -> Counterin = {
-  let c = #\hyperref[sailRISCVzupdatezyIR]{update\_IR}#(c, [v[2]]);
-  let c = #\hyperref[sailRISCVzupdatezyCY]{update\_CY}#(c, [v[0]]);
-  c
+  [c with IR = [v[2]], CY = [v[0]]]
 }

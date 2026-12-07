@@ -2,7 +2,7 @@ function #\hyperref[sailRISCVzcapToString]{capToString}# (cap) = {
   let len = #\hyperref[sailRISCVzgetCapLength]{getCapLength}#(cap);
   let len_str = #\hyperref[sailRISCVzBitStr]{BitStr}#(#\hyperref[sailRISCVztozybits]{to\_bits}#(cap_len_width + 3, len));
   /* Print architectural type which is -1 for unsealed caps */
-  let otype64 : CapAddrBits = if #\hyperref[sailRISCVzhasReservedOType]{hasReservedOType}#(cap) then #\hyperref[sailRISCVzEXTS]{EXTS}#(cap.otype) else #\hyperref[sailRISCVzEXTZ]{EXTZ}#(cap.otype);
+  let otype64 : CapAddrBits = if #\hyperref[sailRISCVzhasReservedOType]{hasReservedOType}#(cap) then #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(cap.otype) else #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(cap.otype);
   #\hyperref[sailRISCVzconcatzystr]{concat\_str}#(" t:",
   #\hyperref[sailRISCVzconcatzystr]{concat\_str}#(if cap.tag then "1" else "0",
   #\hyperref[sailRISCVzconcatzystr]{concat\_str}#(" s:",

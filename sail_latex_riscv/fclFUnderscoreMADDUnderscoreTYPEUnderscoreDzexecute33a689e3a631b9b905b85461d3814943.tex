@@ -13,7 +13,7 @@ match (#\hyperref[sailRISCVzselectzyinstrzyorzyfcsrzyrm]{select\_instr\_or\_fcsr
         FNMSUB_D => #\hyperref[sailRISCVzriscvzyf64MulAdd]{riscv\_f64MulAdd}# (rm_3b, #\hyperref[sailRISCVznegatezyD]{negate\_D}# (rs1_val_64b), rs2_val_64b, rs3_val_64b),
         FNMADD_D => #\hyperref[sailRISCVzriscvzyf64MulAdd]{riscv\_f64MulAdd}# (rm_3b, #\hyperref[sailRISCVznegatezyD]{negate\_D}# (rs1_val_64b), rs2_val_64b, #\hyperref[sailRISCVznegatezyD]{negate\_D}# (rs3_val_64b))
       };
-    #\hyperref[sailRISCVzwritezyfflags]{write\_fflags}#(fflags);
+    #\hyperref[sailRISCVzaccruezyfflags]{accrue\_fflags}#(fflags);
     #\hyperref[sailRISCVzFzyorzyXzyD]{F\_or\_X\_D}#(rd) = rd_val_64b;
     RETIRE_SUCCESS
   }

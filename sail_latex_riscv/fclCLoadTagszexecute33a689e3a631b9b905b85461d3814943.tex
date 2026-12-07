@@ -45,7 +45,7 @@ if #\hyperref[sailRISCVznot]{not}#(cs1_val.tag) then {
 
       match mtags {
         #\hyperref[sailRISCVzMemException]{MemException}#(e) => { #\hyperref[sailRISCVzhandlezymemzyexception]{handle\_mem\_exception}#(vaddr, e); RETIRE_FAIL },
-        #\hyperref[sailRISCVzMemValue]{MemValue}#(v) => { #\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(v); RETIRE_SUCCESS }
+        #\hyperref[sailRISCVzMemValue]{MemValue}#(v) => { #\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(v); RETIRE_SUCCESS }
       }
     }
   }

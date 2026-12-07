@@ -10,7 +10,7 @@ match (#\hyperref[sailRISCVzselectzyinstrzyorzyfcsrzyrm]{select\_instr\_or\_fcsr
       FMUL_D  => #\hyperref[sailRISCVzriscvzyf64Mul]{riscv\_f64Mul}# (rm_3b, rs1_val_64b, rs2_val_64b),
       FDIV_D  => #\hyperref[sailRISCVzriscvzyf64Div]{riscv\_f64Div}# (rm_3b, rs1_val_64b, rs2_val_64b)
     };
-    #\hyperref[sailRISCVzwritezyfflags]{write\_fflags}#(fflags);
+    #\hyperref[sailRISCVzaccruezyfflags]{accrue\_fflags}#(fflags);
     #\hyperref[sailRISCVzFzyorzyXzyD]{F\_or\_X\_D}#(rd) = rd_val_64b;
     RETIRE_SUCCESS
   }

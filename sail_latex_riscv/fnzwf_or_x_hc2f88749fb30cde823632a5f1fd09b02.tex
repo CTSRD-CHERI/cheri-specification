@@ -3,5 +3,5 @@ function #\hyperref[sailRISCVzwFzyorzyXzyH]{wF\_or\_X\_H}#(i, data) = {
   assert(#\hyperref[sailRISCVzsyszyenablezyfdext]{sys\_enable\_fdext}#() != #\hyperref[sailRISCVzsyszyenablezyzzfinx]{sys\_enable\_zfinx}#());
   if   #\hyperref[sailRISCVzsyszyenablezyfdext]{sys\_enable\_fdext}#()
   then #\hyperref[sailRISCVzFzyH]{F\_H}#(i) = data
-  else #\hyperref[sailRISCVzX]{X}#(i) = #\hyperref[sailRISCVzEXTS]{EXTS}#(data)
+  else #\hyperref[sailRISCVzX]{X}#(i) = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(data)
 }

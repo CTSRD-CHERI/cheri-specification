@@ -1,15 +1,16 @@
 function #\hyperref[sailRISCVzlowerzymstatus]{lower\_mstatus}#(m : Mstatus) -> Sstatus = {
-  let s = #\hyperref[sailRISCVzMkzySstatus]{Mk\_Sstatus}#(#\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0));
-  let s = #\hyperref[sailRISCVzupdatezySD]{update\_SD}#(s, m.#\hyperref[sailRISCVzSD]{SD}#());
+  let s = #\hyperref[sailRISCVzMkzySstatus]{Mk\_Sstatus}#(#\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0));
+  let s = [s with SD = m[SD]];
   let s = #\hyperref[sailRISCVzsetzysstatuszyUXL]{set\_sstatus\_UXL}#(s, #\hyperref[sailRISCVzgetzymstatuszyUXL]{get\_mstatus\_UXL}#(m));
-  let s = #\hyperref[sailRISCVzupdatezyMXR]{update\_MXR}#(s, m.#\hyperref[sailRISCVzMXR]{MXR}#());
-  let s = #\hyperref[sailRISCVzupdatezySUM]{update\_SUM}#(s, m.#\hyperref[sailRISCVzSUM]{SUM}#());
-  let s = #\hyperref[sailRISCVzupdatezyXS]{update\_XS}#(s, m.#\hyperref[sailRISCVzXS]{XS}#());
-  let s = #\hyperref[sailRISCVzupdatezyFS]{update\_FS}#(s, m.#\hyperref[sailRISCVzFS]{FS}#());
-  let s = #\hyperref[sailRISCVzupdatezySPP]{update\_SPP}#(s, m.#\hyperref[sailRISCVzSPP]{SPP}#());
-  let s = #\hyperref[sailRISCVzupdatezySPIE]{update\_SPIE}#(s, m.#\hyperref[sailRISCVzSPIE]{SPIE}#());
-  let s = #\hyperref[sailRISCVzupdatezyUPIE]{update\_UPIE}#(s, m.#\hyperref[sailRISCVzUPIE]{UPIE}#());
-  let s = #\hyperref[sailRISCVzupdatezySIE]{update\_SIE}#(s, m.#\hyperref[sailRISCVzSIE]{SIE}#());
-  let s = #\hyperref[sailRISCVzupdatezyUIE]{update\_UIE}#(s, m.#\hyperref[sailRISCVzUIE]{UIE}#());
+  let s = [s with MXR = m[MXR]];
+  let s = [s with SUM = m[SUM]];
+  let s = [s with XS = m[XS]];
+  let s = [s with FS = m[FS]];
+  let s = [s with VS = m[VS]];
+  let s = [s with SPP = m[SPP]];
+  let s = [s with SPIE = m[SPIE]];
+  let s = [s with UPIE = m[UPIE]];
+  let s = [s with SIE = m[SIE]];
+  let s = [s with UIE = m[UIE]];
   s
 }

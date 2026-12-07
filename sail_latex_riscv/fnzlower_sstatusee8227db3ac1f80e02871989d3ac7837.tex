@@ -1,6 +1,6 @@
 function #\hyperref[sailRISCVzlowerzysstatus]{lower\_sstatus}#(s : Sstatus) -> Ustatus = {
-  let u = #\hyperref[sailRISCVzMkzyUstatus]{Mk\_Ustatus}#(#\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0));
-  let u = #\hyperref[sailRISCVzupdatezyUPIE]{update\_UPIE}#(u, s.#\hyperref[sailRISCVzUPIE]{UPIE}#());
-  let u = #\hyperref[sailRISCVzupdatezyUIE]{update\_UIE}#(u, s.#\hyperref[sailRISCVzUIE]{UIE}#());
+  let u = #\hyperref[sailRISCVzMkzyUstatus]{Mk\_Ustatus}#(#\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0));
+  let u = [u with UPIE = s[UPIE]];
+  let u = [u with UIE = s[UIE]];
   u
 }

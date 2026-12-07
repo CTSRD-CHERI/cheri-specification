@@ -1,4 +1,4 @@
-let off : xlenbits = #\hyperref[sailRISCVzEXTS]{EXTS}#(imm @ 0x000);
+let off : xlenbits = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(imm @ 0x000);
 let (representable, newCap) = #\hyperref[sailRISCVzsetCapAddr]{setCapAddr}#(PCC, PC + off);
 #\hyperref[sailRISCVzC]{C}#(cd) = #\hyperref[sailRISCVzclearTagIf]{clearTagIf}#(newCap, #\hyperref[sailRISCVznot]{not}#(representable));
 RETIRE_SUCCESS

@@ -1,1 +1,1 @@
-pmpWriteCfgReg : forall 'n, (0 <= 'n & 'n < 4). (int('n), xlenbits) -> unit
+pmpWriteCfgReg : (range(0, 15), xlenbits) -> unit

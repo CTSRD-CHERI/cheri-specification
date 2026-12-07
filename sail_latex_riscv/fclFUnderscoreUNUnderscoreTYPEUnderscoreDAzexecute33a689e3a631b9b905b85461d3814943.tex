@@ -1,5 +1,5 @@
 assert(sizeof(xlen) >= 64);
 let rs1_val_D            = #\hyperref[sailRISCVzF]{F}#(rs1)[63..0];
-let rd_val_X  : xlenbits = #\hyperref[sailRISCVzEXTS]{EXTS}#(rs1_val_D);
+let rd_val_X  : xlenbits = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(rs1_val_D);
 #\hyperref[sailRISCVzX]{X}#(rd) = rd_val_X;
 RETIRE_SUCCESS

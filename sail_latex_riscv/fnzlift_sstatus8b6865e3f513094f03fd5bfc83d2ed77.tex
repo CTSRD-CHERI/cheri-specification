@@ -1,17 +1,19 @@
 function #\hyperref[sailRISCVzliftzysstatus]{lift\_sstatus}#(m : Mstatus, s : Sstatus) -> Mstatus = {
-  let m = #\hyperref[sailRISCVzupdatezyMXR]{update\_MXR}#(m, s.#\hyperref[sailRISCVzMXR]{MXR}#());
-  let m = #\hyperref[sailRISCVzupdatezySUM]{update\_SUM}#(m, s.#\hyperref[sailRISCVzSUM]{SUM}#());
+  let m = [m with MXR = s[MXR]];
+  let m = [m with SUM = s[SUM]];
 
-  let m = #\hyperref[sailRISCVzupdatezyXS]{update\_XS}#(m, s.#\hyperref[sailRISCVzXS]{XS}#());
+  let m = [m with XS = s[XS]];
   // See comment for mstatus.FS.
-  let m = #\hyperref[sailRISCVzupdatezyFS]{update\_FS}#(m, s.#\hyperref[sailRISCVzFS]{FS}#());
-  let dirty = #\hyperref[sailRISCVzextStatuszyofzybits]{extStatus\_of\_bits}#(m.#\hyperref[sailRISCVzFS]{FS}#()) == Dirty | #\hyperref[sailRISCVzextStatuszyofzybits]{extStatus\_of\_bits}#(m.#\hyperref[sailRISCVzXS]{XS}#()) == Dirty;
-  let m = #\hyperref[sailRISCVzupdatezySD]{update\_SD}#(m, #\hyperref[sailRISCVzboolzytozybits]{bool\_to\_bits}#(dirty));
+  let m = [m with FS = s[FS]];
+  let m = [m with VS = s[VS]];
+  let dirty = #\hyperref[sailRISCVzextStatuszyofzybits]{extStatus\_of\_bits}#(m[FS]) == Dirty | #\hyperref[sailRISCVzextStatuszyofzybits]{extStatus\_of\_bits}#(m[XS]) == Dirty |
+              #\hyperref[sailRISCVzextStatuszyofzybits]{extStatus\_of\_bits}#(m[VS]) == Dirty;
+  let m = [m with SD = #\hyperref[sailRISCVzboolzytozybits]{bool\_to\_bits}#(dirty)];
 
-  let m = #\hyperref[sailRISCVzupdatezySPP]{update\_SPP}#(m, s.#\hyperref[sailRISCVzSPP]{SPP}#());
-  let m = #\hyperref[sailRISCVzupdatezySPIE]{update\_SPIE}#(m, s.#\hyperref[sailRISCVzSPIE]{SPIE}#());
-  let m = #\hyperref[sailRISCVzupdatezyUPIE]{update\_UPIE}#(m, s.#\hyperref[sailRISCVzUPIE]{UPIE}#());
-  let m = #\hyperref[sailRISCVzupdatezySIE]{update\_SIE}#(m, s.#\hyperref[sailRISCVzSIE]{SIE}#());
-  let m = #\hyperref[sailRISCVzupdatezyUIE]{update\_UIE}#(m, s.#\hyperref[sailRISCVzUIE]{UIE}#());
+  let m = [m with SPP = s[SPP]];
+  let m = [m with SPIE = s[SPIE]];
+  let m = [m with UPIE = s[UPIE]];
+  let m = [m with SIE = s[SIE]];
+  let m = [m with UIE = s[UIE]];
   m
 }

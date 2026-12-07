@@ -1,3 +1,8 @@
+// If the FIOM bit in menvcfg/senvcfg is set then the I/O bits can imply R/W.
+let fiom = #\hyperref[sailRISCVziszyfiomzyactive]{is\_fiom\_active}#();
+let pred = #\hyperref[sailRISCVzeffectivezyfencezyset]{effective\_fence\_set}#(pred, fiom);
+let succ = #\hyperref[sailRISCVzeffectivezyfencezyset]{effective\_fence\_set}#(succ, fiom);
+
 match (pred, succ) {
   (_ : #\hyperref[sailRISCVzbits]{bits}#(2) @ 0b11, _ : #\hyperref[sailRISCVzbits]{bits}#(2) @ 0b11) => #\hyperref[sailRISCVzzyzybarrier]{\_\_barrier}#(#\hyperref[sailRISCVzBarrierzyRISCVzyrwzyrw]{Barrier\_RISCV\_rw\_rw}#()),
   (_ : #\hyperref[sailRISCVzbits]{bits}#(2) @ 0b10, _ : #\hyperref[sailRISCVzbits]{bits}#(2) @ 0b11) => #\hyperref[sailRISCVzzyzybarrier]{\_\_barrier}#(#\hyperref[sailRISCVzBarrierzyRISCVzyrzyrw]{Barrier\_RISCV\_r\_rw}#()),

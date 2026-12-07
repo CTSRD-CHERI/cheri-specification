@@ -4,7 +4,7 @@ function #\hyperref[sailRISCVzdispatchInterrupt]{dispatchInterrupt}#(priv : Priv
    */
   if #\hyperref[sailRISCVznot]{not}#(#\hyperref[sailRISCVzhaveUsrMode]{haveUsrMode}#()) | (#\hyperref[sailRISCVznot]{not}#(#\hyperref[sailRISCVzhaveSupMode]{haveSupMode}#()) & #\hyperref[sailRISCVznot]{not}#(#\hyperref[sailRISCVzhaveNExt]{haveNExt}#())) then {
     assert(priv == Machine, "invalid current privilege");
-    let enabled_pending = mip.#\hyperref[sailRISCVzbits]{bits}#() & mie.#\hyperref[sailRISCVzbits]{bits}#();
+    let enabled_pending = mip.bits & mie.bits;
     match #\hyperref[sailRISCVzfindPendingInterrupt]{findPendingInterrupt}#(enabled_pending) {
       #\hyperref[sailRISCVzSome]{Some}#(i) => let r = (i, Machine) in #\hyperref[sailRISCVzSome]{Some}#(r),
       #\hyperref[sailRISCVzNone]{None}#()  => #\hyperref[sailRISCVzNone]{None}#()

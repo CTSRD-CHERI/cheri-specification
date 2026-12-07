@@ -1,4 +1,4 @@
-let t : xlenbits = PC + #\hyperref[sailRISCVzEXTS]{EXTS}#(imm);
+let t : xlenbits = PC + #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(imm);
 /* Extensions get the first checks on the prospective target address. */
 match #\hyperref[sailRISCVzextzycontrolzycheckzypc]{ext\_control\_check\_pc}#(t) {
   #\hyperref[sailRISCVzExtzyControlAddrzyError]{Ext\_ControlAddr\_Error}#(e) => {

@@ -28,7 +28,7 @@ function #\hyperref[sailRISCVzsetCapBounds]{setCapBounds}#(cap, base, top) : (Ca
     /* Find out whether we have lost significant bits of base and top using a
      * mask of bits that we will #\hyperref[sailRISCVzlose]{lose}# (including 3 extra for exp).
      */
-    maskLo : CapLenBits = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(#\hyperref[sailRISCVzones]{ones}#(e+3));
+    maskLo : CapLenBits = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(#\hyperref[sailRISCVzones]{ones}#(e+3));
     lostSignificantBase = #\hyperref[sailRISCVzunsigned]{unsigned}#(ext_base & maskLo) != 0;
     lostSignificantTop  = #\hyperref[sailRISCVzunsigned]{unsigned}#(top & maskLo) != 0;
 

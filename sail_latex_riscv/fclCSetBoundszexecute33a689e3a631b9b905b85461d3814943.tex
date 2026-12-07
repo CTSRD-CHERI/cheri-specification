@@ -2,7 +2,7 @@ let cs1_val = #\hyperref[sailRISCVzC]{C}#(cs1);
 let rs2_val = #\hyperref[sailRISCVzX]{X}#(rs2);
 
 let newBase = cs1_val.address;
-let newTop : CapLenBits = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(newBase) + #\hyperref[sailRISCVzEXTZ]{EXTZ}#(rs2_val);
+let newTop : CapLenBits = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(newBase) + #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(rs2_val);
 let inBounds = #\hyperref[sailRISCVzinCapBounds]{inCapBounds}#(cs1_val, newBase, #\hyperref[sailRISCVzunsigned]{unsigned}#(rs2_val));
 
 let inCap = #\hyperref[sailRISCVzclearTagIfSealed]{clearTagIfSealed}#(cs1_val);

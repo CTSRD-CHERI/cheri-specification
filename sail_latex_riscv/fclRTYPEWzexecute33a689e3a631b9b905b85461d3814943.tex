@@ -7,5 +7,5 @@ let result : #\hyperref[sailRISCVzbits]{bits}#(32) = match op {
   RISCV_SRLW => rs1_val >> (rs2_val[4..0]),
   RISCV_SRAW => #\hyperref[sailRISCVzshiftzyrightzyarith32]{shift\_right\_arith32}#(rs1_val, rs2_val[4..0])
 };
-#\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzEXTS]{EXTS}#(result);
+#\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzsignzyextend]{sign\_extend}#(result);
 RETIRE_SUCCESS

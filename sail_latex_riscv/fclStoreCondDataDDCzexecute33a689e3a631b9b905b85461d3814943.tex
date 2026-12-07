@@ -2,7 +2,7 @@ if #\hyperref[sailRISCVzspeculatezyconditional]{speculate\_conditional}# () == f
   /* should only happen in rmem
    * rmem: allow SC to fail very early
    */
-  #\hyperref[sailRISCVzX]{X}#(rs2) = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b1);
+  #\hyperref[sailRISCVzX]{X}#(rs2) = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b1);
   RETIRE_SUCCESS
 } else if #\hyperref[sailRISCVzhaveAtomics]{haveAtomics}#() then {
   let (ddc_val, vaddr) = #\hyperref[sailRISCVzddczyandzyresultingzyaddr]{ddc\_and\_resulting\_addr}#(#\hyperref[sailRISCVzX]{X}#(rs1));

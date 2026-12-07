@@ -1,15 +1,22 @@
 function #\hyperref[sailRISCVzpmpAddrRange]{pmpAddrRange}#(cfg: Pmpcfg_ent, pmpaddr: xlenbits, prev_pmpaddr: xlenbits) -> pmp_addr_range = {
-  match #\hyperref[sailRISCVzpmpAddrMatchTypezyofzybits]{pmpAddrMatchType\_of\_bits}#(cfg.#\hyperref[sailRISCVzA]{A}#()) {
+  match #\hyperref[sailRISCVzpmpAddrMatchTypezyofzybits]{pmpAddrMatchType\_of\_bits}#(cfg[A]) {
     OFF   => #\hyperref[sailRISCVzNone]{None}#(),
     TOR   => { #\hyperref[sailRISCVzSome]{Some}# ((prev_pmpaddr << 2, pmpaddr << 2)) },
-    NA4   => { // TODO: I find the spec unclear for entries marked NA4 and G = 1.
-               // (for G >= 2, it is the same as NAPOT). In particular, it affects
-               // whether pmpaddr[0] is always read as 0.
+    NA4   => {
+               // NA4 is not selectable when the PMP grain G >= 1. See #\hyperref[sailRISCVzpmpWriteCfg]{pmpWriteCfg}#().
+               assert(#\hyperref[sailRISCVzsyszypmpzygrain]{sys\_pmp\_grain}#() < 1, "NA4 cannot be selected when PMP grain G >= 1.");
                let lo = pmpaddr << 2;
                #\hyperref[sailRISCVzSome]{Some}#((lo, lo + 4))
              },
-    NAPOT => { let mask = pmpaddr ^ (pmpaddr + 1);  // generate 1s in signifying bits
+    NAPOT => {
+               // Example pmpaddr: 0b00010101111
+               //                          ^--- last 0 dictates region size & alignment
+               let mask = pmpaddr ^ (pmpaddr + 1);
+               // pmpaddr + 1:     0b00010110000
+               // mask:            0b00000011111
+               // ~mask:           0b11111100000
                let lo   = pmpaddr & (~ (mask));
+               // mask + 1:        0b00000100000
                let len  = mask + 1;
                #\hyperref[sailRISCVzSome]{Some}#((lo << 2, (lo + len) << 2))
              }

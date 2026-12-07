@@ -1,1 +1,2 @@
-min_int : forall 'x 'y. (int('x), int('y)) -> {'z, ('x <= 'y & 'z == 'x | 'x > 'y & 'z == 'y). int('z)}
+min_int : forall ('x : Int) ('y : Int).
+  (int('x), int('y)) -> {('z : Int), ('x <= 'y & 'z == 'x | 'x > 'y & 'z == 'y). int('z)}

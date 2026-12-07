@@ -6,8 +6,8 @@ function #\hyperref[sailRISCVzwritezysczycapzyresult]{write\_sc\_cap\_result}#(r
     is a capability register but the destination may be either a capability or
     an general purpose register depending on the instruction. */
   if cap_dest then {
-    #\hyperref[sailRISCVzC]{C}#(rd) = #\hyperref[sailRISCVzintzytozycap]{int\_to\_cap}#(#\hyperref[sailRISCVzEXTZ]{EXTZ}#(result));
+    #\hyperref[sailRISCVzC]{C}#(rd) = #\hyperref[sailRISCVzintzytozycap]{int\_to\_cap}#(#\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(result));
   } else {
-    #\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(result);
+    #\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(result);
   }
 }

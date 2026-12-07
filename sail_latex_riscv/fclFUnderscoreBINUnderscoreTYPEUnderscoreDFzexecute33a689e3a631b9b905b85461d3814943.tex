@@ -4,6 +4,6 @@ let rs2_val_D = #\hyperref[sailRISCVzFzyorzyXzyD]{F\_or\_X\_D}#(rs2);
 let (fflags, rd_val) : (bits_fflags, bool) =
     #\hyperref[sailRISCVzriscvzyf64Lt]{riscv\_f64Lt}# (rs1_val_D, rs2_val_D);
 
-#\hyperref[sailRISCVzwritezyfflags]{write\_fflags}#(fflags);
-#\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(#\hyperref[sailRISCVzboolzytozybits]{bool\_to\_bits}#(rd_val));
+#\hyperref[sailRISCVzaccruezyfflags]{accrue\_fflags}#(fflags);
+#\hyperref[sailRISCVzX]{X}#(rd) = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(#\hyperref[sailRISCVzboolzytozybits]{bool\_to\_bits}#(rd_val));
 RETIRE_SUCCESS

@@ -1,7 +1,7 @@
 function #\hyperref[sailRISCVzinitzyplatform]{init\_platform}#() -> unit = {
-  htif_tohost = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
+  htif_tohost = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
   htif_done   = false;
-  htif_exit_code = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
+  htif_exit_code = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
   htif_cmd_write = bitzero;
-  htif_payload_writes = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0);
+  htif_payload_writes = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0);
 }

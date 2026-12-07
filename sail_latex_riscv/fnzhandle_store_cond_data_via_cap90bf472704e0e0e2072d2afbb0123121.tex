@@ -18,7 +18,7 @@ function #\hyperref[sailRISCVzhandlezystorezycondzydatazyviazycap]{handle\_store
     #\hyperref[sailRISCVzhandlezymemzyexception]{handle\_mem\_exception}#(vaddrBits, #\hyperref[sailRISCVzEzySAMOzyAddrzyAlign]{E\_SAMO\_Addr\_Align}#());
     RETIRE_FAIL
   } else if #\hyperref[sailRISCVzmatchzyreservation]{match\_reservation}#(vaddrBits) == false then {
-    #\hyperref[sailRISCVzX]{X}#(rs2) = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b1);
+    #\hyperref[sailRISCVzX]{X}#(rs2) = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b1);
     #\hyperref[sailRISCVzcancelzyreservation]{cancel\_reservation}#();
     RETIRE_SUCCESS
   } else {
@@ -40,8 +40,8 @@ function #\hyperref[sailRISCVzhandlezystorezycondzydatazyviazycap]{handle\_store
               _    => #\hyperref[sailRISCVzreportzyinvalidzywidth]{report\_invalid\_width}#(__FILE__, __LINE__, width, "handle_store_cond_data_via_cap")
             };
             match (res) {
-              #\hyperref[sailRISCVzMemValue]{MemValue}#(true)  => { #\hyperref[sailRISCVzX]{X}#(rs2) = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b0); #\hyperref[sailRISCVzcancelzyreservation]{cancel\_reservation}#(); RETIRE_SUCCESS },
-              #\hyperref[sailRISCVzMemValue]{MemValue}#(false) => { #\hyperref[sailRISCVzX]{X}#(rs2) = #\hyperref[sailRISCVzEXTZ]{EXTZ}#(0b1); #\hyperref[sailRISCVzcancelzyreservation]{cancel\_reservation}#(); RETIRE_SUCCESS },
+              #\hyperref[sailRISCVzMemValue]{MemValue}#(true)  => { #\hyperref[sailRISCVzX]{X}#(rs2) = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b0); #\hyperref[sailRISCVzcancelzyreservation]{cancel\_reservation}#(); RETIRE_SUCCESS },
+              #\hyperref[sailRISCVzMemValue]{MemValue}#(false) => { #\hyperref[sailRISCVzX]{X}#(rs2) = #\hyperref[sailRISCVzzzerozyextend]{zero\_extend}#(0b1); #\hyperref[sailRISCVzcancelzyreservation]{cancel\_reservation}#(); RETIRE_SUCCESS },
               #\hyperref[sailRISCVzMemException]{MemException}#(e) => { #\hyperref[sailRISCVzhandlezymemzyexception]{handle\_mem\_exception}#(vaddrBits, e); RETIRE_FAIL }
             }
           }
